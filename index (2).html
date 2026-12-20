@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>I’m Sorry, MY SPECIAL PERSON</title>
+<meta name="claude:search" content="A romantic, animated apology website for someone special. It opens with a sealed letter, shows a heartfelt apology, promises, an endless stream of gentle sorry messages, and a forgiveness question with a playful No button that runs away. Similar to a digital love letter or an interactive sorry card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf1ec;--bg2:#f6e0dd;--ink:#3a2433;--soft:#7b5a6c;--rose:#c4506e;--gold:#b98a3e;--card:#ffffffcc;--line:#e9c9cf;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1124;--bg2:#2a1733;--ink:#f7e8ee;--soft:#c9a8b9;--rose:#f08aa6;--gold:#f2d6a2;--card:#2c1a38cc;--line:#4a2d52}}
+:root[data-theme="dark"]{--bg:#1b1124;--bg2:#2a1733;--ink:#f7e8ee;--soft:#c9a8b9;--rose:#f08aa6;--gold:#f2d6a2;--card:#2c1a38cc;--line:#4a2d52}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,var(--bg2),var(--bg));color:var(--ink);font:400 1.06rem/1.8 Nunito,system-ui,sans-serif;min-height:100%;overflow-x:hidden}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+h2{font-size:clamp(2rem,6vw,3rem);text-align:center;margin-bottom:.6rem}
+.sub{text-align:center;color:var(--soft);max-width:34rem;margin:0 auto 2rem}
+section{max-width:46rem;margin:0 auto;padding:5rem 1.4rem}
+#drift{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#drift span{position:absolute;bottom:-3rem;font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--rose);opacity:0;animation:rise linear forwards;white-space:nowrap}
+@keyframes rise{10%{opacity:.35}90%{opacity:.2}to{transform:translateY(-115vh);opacity:0}}
+main,#gate{position:relative;z-index:1}
+/* gate */
+#gate{position:fixed;inset:0;overflow-y:auto;z-index:20;display:grid;place-items:center;background:radial-gradient(900px 600px at 50% 40%,var(--bg2),var(--bg));text-align:center;padding:1.5rem;transition:opacity .9s,visibility .9s}
+#gate.gone{opacity:0;visibility:hidden}
+.env{width:min(78vw,20rem);aspect-ratio:1.45;margin:0 auto 1.6rem;position:relative;border-radius:10px;background:var(--card);border:1.5px solid var(--line);box-shadow:0 18px 40px #c4506e33;cursor:pointer;transition:transform .5s}
+.env::before{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(155deg,transparent 49.5%,var(--line) 50%,transparent 50.6%),linear-gradient(25deg,transparent 49.5%,var(--line) 50%,transparent 50.6%)}
+.env i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-style:normal;font-size:2.6rem;animation:beat 1.6s infinite}
+.env:hover{transform:translateY(-4px) rotate(-1deg)}
+@keyframes beat{50%{transform:translate(-50%,-50%) scale(1.18)}}
+.btn{font:600 1rem Nunito,sans-serif;border:0;border-radius:999px;padding:.85rem 1.7rem;cursor:pointer;background:var(--rose);color:#fff;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 22px #c4506e44}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.hero h1{font-size:clamp(3rem,13vw,7rem);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--rose)}
+.hero h1 .nm{display:inline-block;font-size:clamp(1.6rem,8.5vw,4.2rem);letter-spacing:.04em;margin-top:.3em;overflow-wrap:anywhere}
+#type{min-height:3.6em;max-width:30rem;color:var(--soft);font-size:1.15rem;margin:1.4rem 0 2rem}
+.cue{color:var(--soft);font-size:.9rem}
+/* letter */
+.letter{background:var(--card);border:1px solid var(--line);border-radius:6px 22px 6px 22px;padding:clamp(1.6rem,5vw,3.2rem);box-shadow:0 20px 50px #c4506e1f;backdrop-filter:blur(6px)}
+.letter p{margin:0 0 1.15rem;font-size:1.08rem}
+.letter .sig{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.7rem;color:var(--rose);margin:1.6rem 0 0;text-align:right}
+.hl{background:linear-gradient(transparent 62%,#f08aa655 62%)}
+/* promises */
+.prom{display:grid;gap:1rem}
+.prom div{padding:1.2rem 1.4rem;border-left:3px solid var(--rose);background:var(--card);border-radius:0 14px 14px 0}
+.prom h3{font-size:1.45rem;color:var(--gold);margin-bottom:.2rem}
+.prom p{margin:0;color:var(--soft)}
+/* unlimited */
+.stage{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:2.4rem 1.4rem}
+#sorry{font-family:"Cormorant Garamond",serif;font-size:clamp(1.5rem,4.6vw,2.2rem);line-height:1.35;min-height:7.5em;display:grid;place-items:center;margin-bottom:1.4rem;transition:opacity .35s,transform .35s}
+#sorry.out{opacity:0;transform:translateY(8px)}
+.count{color:var(--soft);font-size:.9rem;margin-top:1rem}
+.langs{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1.8rem}
+.langs span{padding:.3rem .9rem;border:1px solid var(--line);border-radius:999px;color:var(--soft);font-size:.95rem}
+/* forgive */
+.ask{text-align:center;min-height:26rem;position:relative}
+.ask h2{font-size:clamp(2.2rem,8vw,4rem)}
+.row{display:flex;gap:1rem;justify-content:center;align-items:center;margin-top:2rem;min-height:3.4rem}
+#no{position:relative;transition:left .25s,top .25s}
+#yes{font-size:1.1rem;padding:1rem 2.2rem}
+#thanks{display:none}
+.fin{display:none}
+.heart{position:fixed;top:100%;z-index:30;pointer-events:none;animation:fly 3.6s ease-out forwards}
+@keyframes fly{to{transform:translateY(-120vh) rotate(25deg);opacity:0}}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+footer{text-align:center;color:var(--soft);padding:2rem 1rem 4rem;font-size:.9rem}
+.theme{position:fixed;right:1rem;top:calc(1rem + env(safe-area-inset-top,0px));z-index:25;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.1rem}
+img,svg,video{max-width:100%;height:auto}
+.btn{min-height:44px;touch-action:manipulation}
+#gate h2{overflow-wrap:anywhere}
+@media (max-width:640px){
+  body{font-size:1rem;line-height:1.7}
+  section{padding:3.2rem 1.1rem}
+  .hero{min-height:100vh;min-height:100svh;padding-top:4rem}
+  #type{font-size:1.02rem;min-height:5.2em;margin:1.1rem 0 1.6rem}
+  #gate h2{font-size:1.55rem!important}
+  .env{width:min(70vw,16rem);margin-bottom:1.2rem}
+  .env i{font-size:2.1rem}
+  .letter{border-radius:6px 16px 6px 16px}
+  .letter p{font-size:1rem}
+  .letter .sig{font-size:1.45rem}
+  .prom div{padding:1rem 1.1rem}
+  .prom h3{font-size:1.3rem}
+  .stage{padding:1.8rem 1rem;border-radius:20px}
+  #sorry{min-height:9em}
+  .langs span{font-size:.85rem;padding:.25rem .7rem}
+  .ask{min-height:22rem}
+  .row{flex-direction:column;gap:.9rem}
+  .row .btn{width:100%;max-width:20rem}
+  #yes{font-size:1rem;padding:.9rem 1.4rem}
+  .theme{width:2.4rem;height:2.4rem;right:.75rem}
+  footer{padding:1.5rem 1rem 3rem}
+}
+@media (max-width:360px){
+  section{padding:2.6rem .9rem}
+  .hero h1{font-size:clamp(2.4rem,15vw,3rem)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="drift" aria-hidden="true"></div>
+<button class="theme" id="theme" aria-label="Switch light or dark mode">🌙</button>
+
+<div id="gate">
+  <div>
+    <div class="env" id="env" role="button" tabindex="0" aria-label="Open the letter"><i>💌</i></div>
+    <h2 style="font-size:2rem">A letter for you, <span class="nm">MY SPECIAL PERSON</span></h2>
+    <p class="sub" style="margin-bottom:1.4rem">Please read it slowly. It comes straight from my heart.</p>
+    <button class="btn" id="open">Open my letter</button>
+  </div>
+</div>
+
+<main>
+  <section class="hero">
+    <h1>I’m <em>sorry</em>,<br><span class="nm">MY SPECIAL PERSON</span></h1>
+    <div id="type" aria-live="polite"></div>
+    <a class="btn ghost" href="#letter" style="text-decoration:none">Read what I wrote</a>
+    <p class="cue" style="margin-top:2.4rem">scroll gently, there is more I want to say</p>
+  </section>
+
+  <section id="letter">
+    <h2 class="reveal">My apology to you</h2>
+    <p class="sub reveal">Not an excuse. Not an explanation. Just the truth of how I feel.</p>
+    <div class="letter reveal">
+      <p>Dear <span class="nm">MY SPECIAL PERSON</span>,</p>
+      <p>I have been sitting here for a long time, searching for the right words, and none of them feel big enough. So I will start with the simplest ones: <span class="hl">I am truly, deeply sorry.</span></p>
+      <p>I am sorry that I hurt you. I am sorry that my words, my mood, or my silence made your heart heavy. You deserve to feel safe, valued and loved every single day, and when I fell short of that, it was my fault, not yours.</p>
+      <p>I am not going to hide behind reasons. I want to listen to you, understand how you felt, and learn from it. Your feelings matter to me more than my pride ever will.</p>
+      <p>You are the person who makes my ordinary days feel warm. Your smile fixes my worst moods, your voice is my favourite sound, and the thought of losing even a small piece of your trust scares me far more than I can say.</p>
+      <p>Please take all the time you need. I will wait patiently, with love, and I will keep trying to become the kind of person you deserve. <span class="hl">I love you, and I am sorry from the bottom of my heart.</span></p>
+      <p class="sig">Yours, always and only</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="reveal">What I promise you</h2>
+    <p class="sub reveal">Small promises, made carefully, that I truly want to keep.</p>
+    <div class="prom">
+      <div class="reveal"><h3>I will listen first</h3><p>When you speak, I will hear you fully before I try to answer, and I will never make you feel small for feeling something.</p></div>
+      <div class="reveal"><h3>I will speak gently</h3><p>Even when I am tired or upset, I will choose kind words, because you are never the enemy of my bad day.</p></div>
+      <div class="reveal"><h3>I will take responsibility</h3><p>When I am wrong, I will say so quickly and sincerely, without waiting for you to ask.</p></div>
+      <div class="reveal"><h3>I will show up</h3><p>Not only with words, but with time, patience, small surprises and steady effort that you can feel.</p></div>
+      <div class="reveal"><h3>I will cherish you</h3><p>Every day, in the little moments, I will remind you how lucky I am that you are mine.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="reveal">Unlimited sorry</h2>
+    <p class="sub reveal">I have more sorrys than I can ever count. Tap as many times as your heart wants, and it will never run out.</p>
+    <div class="stage reveal">
+      <div id="sorry" aria-live="polite">Tap the button, MY SPECIAL PERSON.</div>
+      <button class="btn" id="more">Another sorry 💗</button>
+      <div class="count" id="count">0 sorrys sent so far</div>
+      <div class="langs" aria-label="Sorry in many languages">
+        <span>Sorry</span><span>Mujhe maaf kar do</span><span>معاف کر دو</span><span>Lo siento</span><span>Je suis désolé</span><span>Es tut mir leid</span><span>ごめんね</span><span>미안해</span><span>对不起</span><span>Mi dispiace</span><span>Perdóname</span><span>Üzgünüm</span><span>آسف</span><span>Прости</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ask" id="ask">
+    <h2 class="reveal" id="q">Will you forgive me?</h2>
+    <p class="sub reveal" id="qs">Only if your heart is ready. I will love you either way.</p>
+    <div class="row" id="row">
+      <button class="btn" id="yes">Yes, I forgive you 💖</button>
+      <button class="btn ghost" id="no">No</button>
+    </div>
+    <div id="thanks">
+      <h2>Thank you, MY SPECIAL PERSON 🥹</h2>
+      <p class="sub">You just made me the happiest person alive. I promise to hold your heart with the care it deserves. I love you endlessly.</p>
+    </div>
+  </section>
+
+  <footer>Made with love, a lot of nervousness, and one very sincere apology.</footer>
+</main>
+
+<script>
+// ✏️ Change her name here (and the words in the lists below) to make it fully personal.
+const HER_NAME = "MY SPECIAL PERSON";
+
+// 🔔 NOTIFICATION SETUP (free, no account needed)
+// 1. Install the "ntfy" app on your phone (Android / iPhone).
+// 2. In the app, tap + and subscribe to the topic name you put below.
+// 3. Pick a long secret topic name that only you know (anyone who guesses it can read it).
+const NTFY_TOPIC = "my-sorry-page-CHANGE-THIS-123xyz";
+const NOTIFY_ON_OPEN = true;          // also ping you when she opens the letter
+
+// 🔗 AFTER SHE TAPS YES: where should she go? Leave "" to stay on this page.
+const REDIRECT_URL = "";              // e.g. "https://wa.me/923001234567" or any website
+const REDIRECT_DELAY = 6;             // seconds to wait before redirecting
+
+const NOTES = [
+"I’m sorry for hurting you. You never deserved that.",
+"I’m sorry for every moment I made you feel unheard.",
+"Please forgive me. My heart is yours and it aches without your smile.",
+"I’m sorry, and I will keep saying it until you feel it.",
+"You are precious to me, and I’m sorry I forgot to show it.",
+"I’m sorry for the tears I caused. I wish I could wipe each one away.",
+"I promise to do better, softly and patiently, every single day.",
+"I’m sorry. Your happiness matters more to me than being right.",
+"Without you, even the best day feels quiet. I’m so sorry.",
+"I’m sorry for my words. I choose kindness for you from now on.",
+"You are my peace, and I’m sorry I disturbed it.",
+"Forgive me, please. I am learning how to love you better.",
+"I’m sorry for the distance I created. Let me hold the gap closed.",
+"Every time I think of your sad face, I’m sorry all over again.",
+"You are the best part of my life. I’m sorry I ever hurt you.",
+"I’m sorry, and I’m not going anywhere. I’m here with open arms.",
+"My heart says sorry in a thousand quiet ways, in every language.",
+"Thank you for loving me even on my imperfect days. I’m sorry.",
+"I’m sorry for the things I said and for the things I didn’t say.",
+"Take all the time you need. My love for you is patient.",
+"I’m sorry, gently, sincerely and with everything I have.",
+"You deserve flowers, patience and a better me. I’m working on all three.",
+"One more sorry, because you are worth a million of them.",
+"I miss your laugh. I’m sorry I dimmed it.",
+"If sorry were a place, I would build a home there until you smile again.",
+"I’m sorry. I love you. I choose you, today and always."];
+const DRIFT = ["sorry","I’m sorry","maaf kar do","lo siento","désolé","ごめんね","对不起","please forgive me","MY SPECIAL PERSON","I love you","♥"];
+const TYPE = "I’m so sorry for hurting you. You mean the world to me, and I would love a chance to make it right.";
+const $ = s => document.querySelector(s);
+document.querySelectorAll(".nm").forEach(e => e.textContent = HER_NAME);
+
+// notifications
+const stats = { openedAt: null, noTaps: 0, sorryTaps: 0 };
+function fmt(ms){ const t = Math.round(ms/1000), m = Math.floor(t/60), sec = t%60; return (m ? m + " min " : "") + sec + " sec"; }
+function notify(title, message, tags){
+  if (!NTFY_TOPIC || NTFY_TOPIC.includes("CHANGE-THIS")) return;
+  try {
+    fetch("https://ntfy.sh/", { method:"POST", keepalive:true,
+      body: JSON.stringify({ topic: NTFY_TOPIC, title, message, tags: tags || [], priority: 4 }) }).catch(()=>{});
+  } catch(e){}
+}
+
+// theme
+const root = document.documentElement;
+$("#theme").onclick = () => {
+  const dark = getComputedStyle(root).getPropertyValue("--bg").trim() === "#1b1124";
+  root.dataset.theme = dark ? "light" : "dark";
+  $("#theme").textContent = dark ? "🌙" : "☀️";
+};
+
+// drifting words
+function drift(){
+  const s = document.createElement("span");
+  s.textContent = DRIFT[Math.floor(Math.random()*DRIFT.length)];
+  s.style.left = Math.random()*92 + "%";
+  s.style.fontSize = (1 + Math.random()*1.6) + "rem";
+  s.style.animationDuration = (12 + Math.random()*12) + "s";
+  $("#drift").appendChild(s);
+  setTimeout(() => s.remove(), 25000);
+}
+setInterval(drift, 1400); for (let i=0;i<6;i++) setTimeout(drift, i*300);
+
+// gate + typewriter
+let typed = false;
+function openGate(){
+  $("#gate").classList.add("gone");
+  if (typed) return; typed = true;
+  stats.openedAt = Date.now();
+  if (NOTIFY_ON_OPEN) notify("💌 She opened your letter", HER_NAME + " just opened the sorry page.", ["love_letter"]);
+  let i = 0; const el = $("#type");
+  (function tick(){ el.textContent = TYPE.slice(0, ++i); if (i < TYPE.length) setTimeout(tick, 38); })();
+}
+$("#open").onclick = openGate;
+$("#env").onclick = openGate;
+$("#env").onkeydown = e => { if (e.key === "Enter" || e.key === " ") openGate(); };
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll(".reveal").forEach(e => io.observe(e));
+
+// unlimited sorry
+let n = 0, order = [], last = -1;
+function nextNote(){
+  if (!order.length){ order = NOTES.map((_, i) => i).sort(() => Math.random() - .5); if (order[0] === last) order.push(order.shift()); }
+  last = order.shift(); return NOTES[last];
+}
+$("#more").onclick = () => {
+  const el = $("#sorry"); el.classList.add("out");
+  setTimeout(() => { el.textContent = nextNote(); el.classList.remove("out"); }, 300);
+  n++; stats.sorryTaps = n; $("#count").textContent = n + (n === 1 ? " sorry" : " sorrys") + " sent so far, and I have infinitely more";
+  burst(3);
+};
+
+// hearts
+function burst(k){
+  const set = ["💗","💖","💕","💞","🌸","💝"];
+  for (let i = 0; i < k; i++){
+    const h = document.createElement("div");
+    h.className = "heart"; h.textContent = set[Math.floor(Math.random()*set.length)];
+    h.style.left = Math.random()*95 + "vw"; h.style.fontSize = (1.4 + Math.random()*1.8) + "rem";
+    h.style.animationDuration = (2.6 + Math.random()*2) + "s";
+    document.body.appendChild(h); setTimeout(() => h.remove(), 5000);
+  }
+}
+
+// forgive me
+const no = $("#no"), row = $("#row");
+const NOS = ["No","Are you sure?","Please? 🥺","Pretty please","I’ll bring chocolate","Think again, MY SPECIAL PERSON","Pwease 💔"];
+let nn = 0;
+function dodge(){
+  nn++; stats.noTaps = nn; no.textContent = NOS[nn % NOS.length];
+  const r = row.getBoundingClientRect();
+  const small = innerWidth < 640;
+  const x = small ? 0 : (Math.random() - .5) * Math.min(r.width, 260), y = (Math.random() - .5) * (small ? 120 : 150);
+  no.style.left = x + "px"; no.style.top = y + "px";
+  const yes = $("#yes"); yes.style.transform = "scale(" + Math.min(1 + nn * .08, 1.6) + ")";
+}
+["mouseenter","touchstart","click"].forEach(ev => no.addEventListener(ev, e => { e.preventDefault(); dodge(); }, {passive:false}));
+$("#yes").onclick = () => {
+  $("#q").style.display = $("#qs").style.display = row.style.display = "none";
+  $("#thanks").style.display = "block"; $("#thanks").classList.add("in");
+  burst(60); setTimeout(() => burst(40), 1200);
+
+  const took = stats.openedAt ? fmt(Date.now() - stats.openedAt) : "unknown";
+  notify("💖 SHE SAID YES! She forgave you",
+    "Time from opening the letter to forgiving you: " + took +
+    "\nTimes she tapped No: " + stats.noTaps +
+    "\nSorry messages she read: " + stats.sorryTaps, ["tada","heart"]);
+
+  if (REDIRECT_URL){
+    const p = document.createElement("p"); p.className = "sub";
+    p.innerHTML = 'One more surprise for you… <a href="' + REDIRECT_URL + '" style="color:var(--rose)">tap here</a> if it does not open.';
+    $("#thanks").appendChild(p);
+    setTimeout(() => { location.href = REDIRECT_URL; }, REDIRECT_DELAY * 1000);
+  }
+};
+</script>
+</body>
+</html>
